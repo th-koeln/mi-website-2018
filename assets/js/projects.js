@@ -47,6 +47,22 @@ const safeUrl = (value) => {
   return /^https?:\/\//i.test(String(value).trim()) ? String(value).trim() : '';
 };
 
+// Alle Autor:innen eines Projekts: aus authors (mehrere Personen), sonst aus author
+const authorNames = (project) => {
+  const names = (project.authors || [])
+    .map((person) => person && person.name)
+    .filter(Boolean);
+  if (names.length) return names;
+  return project.author ? [project.author] : [];
+};
+
+// "A", "A und B", "A, B und C"; mit max wird eine längere Liste zu "A u. a."
+const formatNames = (names, max = Infinity) => {
+  if (names.length > max) return `${names[0]} u. a.`;
+  if (names.length <= 1) return names.join('');
+  return `${names.slice(0, -1).join(', ')} und ${names[names.length - 1]}`;
+};
+
 // Slug aus dem Titel, z. B. "Semantic Motion in Web UIs" → "semantic-motion-in-web-uis"
 const slugify = (value) => {
   return String(value || '')
@@ -148,7 +164,7 @@ const buildSearchIndex = (project) => {
   return [
     project.name,
     project.type,
-    project.author,
+    authorNames(project).join(' '),
     project.first_supervisor,
     project.second_supervisor,
     project.keywords,
@@ -171,7 +187,7 @@ const renderProjectCard = (project) => {
   const name = escapeHtml(project.name);
   const url = escapeHtml(projectHref(project));
   const type = escapeHtml(project.type);
-  const author = escapeHtml(project.author);
+  const author = escapeHtml(formatNames(authorNames(project), 2));
 
   const image = project.image
     ? `<span class="a-mi-lqip is-remote"><img class="a-mi-lqip__image" loading="lazy" decoding="async" src="${escapeHtml(project.image)}" alt="${name}"></span>`
@@ -288,10 +304,12 @@ const renderLinkItem = (item) => {
 const renderProjectDetail = (detailContainer, project) => {
   const name = escapeHtml(project.name);
   const type = escapeHtml(project.type);
-  const author = escapeHtml(project.author);
+  const names = authorNames(project);
+  const author = escapeHtml(formatNames(names));
+  const authorShort = escapeHtml(formatNames(names, 2));
   const monthYear = escapeHtml(formatMonthYear(project.date || project.updatedAt));
 
-  const subtitle = [type && author ? `${type} von ${author}` : type || author, monthYear]
+  const subtitle = [type && authorShort ? `${type} von ${authorShort}` : type || authorShort, monthYear]
     .filter(Boolean)
     .join(', ');
 
@@ -339,7 +357,7 @@ const renderProjectDetail = (detailContainer, project) => {
 
   const facts = [
     ['Art der Arbeit', type],
-    ['Autor:in', author],
+    [names.length > 1 ? 'Autor:innen' : 'Autor:in', author],
     ['Abgabe', monthYear],
     ['Erstprüfer:in', escapeHtml(project.first_supervisor)],
     ['Zweitprüfer:in', escapeHtml(project.second_supervisor)],
