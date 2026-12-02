@@ -22,7 +22,7 @@ Um herauszufinden, wo es hakt, gingen die Studierenden in die Stadt. Sie sprache
 
 Die Teams haben unter anderem diese Ideen entwickelt:
 
-- Der Spielplatz *Hexenbusch* wird zu einem überdachten, konsumfreien Treffpunkt für Jugendliche.
+- Der Spielplatz „Hexenbusch“ wird zu einem überdachten, konsumfreien Treffpunkt für Jugendliche.
 - Der Wartebereich am Busbahnhof bietet mehr Aufenthaltskomfort und ein besseres Sicherheitsgefühl.
 - In einer App für mehr Barrierefreiheit markieren Nutzer:innen selbst Orte, die nicht barrierefrei sind.
 - Ein Netzwerk organisiert gegenseitige private Hilfe.
