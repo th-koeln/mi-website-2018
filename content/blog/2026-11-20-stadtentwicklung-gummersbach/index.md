@@ -1,5 +1,5 @@
 ---
-date: "2026-12-02T10:00:00+01:00"
+date: "2026-11-20T10:00:00+01:00"
 title: "Was geht in Gummersbach? Erstsemester entwickeln Ideen für die Stadt"
 autor: Volker Schaefer
 linkTitle: "Ideen für Gummersbach"
