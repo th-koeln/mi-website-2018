@@ -1,0 +1,22 @@
+{{- /* Bilder im Blogtext: ![Alt](bild.jpg "Bildunterschrift")
+     Liegt das Bild im Page Bundle, wird es als Figure mit Lightbox ausgegeben.
+     Ohne Angabe breit über Rand- und Textspalte, mit {.rechts} in der Zeile
+     darunter nur in der Textspalte.
+     Styles: assets/scss/molecules/mi-textblock/mi-textblock-article.scss */ -}}
+{{- $img := .PageInner.Resources.Get .Destination -}}
+{{- $variant := cond (eq .Attributes.class "rechts") "is-column" "is-wide" -}}
+{{- if and $img .IsBlock -}}
+  {{- /* Ohne LQIP-Platzhalter: das Bild ist sofort scharf. 2000px reichen
+       für die breite Variante auf Retina-Displays und für die Lightbox. */ -}}
+  {{- $large := $img.Fit "2000x2000 q85 Linear" -}}
+  <figure class="m-mi-textblock__figure {{ $variant }} photoswipe">
+    <a href="{{ $large.RelPermalink }}" data-pswp-width="{{ $large.Width }}" data-pswp-height="{{ $large.Height }}">
+      <img src="{{ $large.RelPermalink }}" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ .PlainText }}" loading="lazy" decoding="async">
+    </a>
+    {{- with .Title }}
+    <figcaption>{{ . }}</figcaption>
+    {{- end }}
+  </figure>
+{{- else -}}
+  <img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" {{- with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

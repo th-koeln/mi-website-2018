@@ -18,6 +18,14 @@ googleAnalytics = ""
 [markup.goldmark.renderer]
 unsafe= true
 
+# Für die Bild-Render-Hooks im Blog (layouts/blog/_markup/): alleinstehende
+# Bilder nicht in <p> packen und Attribute wie {.rechts} unter Blöcken erlauben
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+
+[markup.goldmark.parser.attribute]
+block = true
+
 [params]
   baseFragment = "/"
   template = ""

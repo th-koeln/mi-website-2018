@@ -1,0 +1,16 @@
+{{- /* Zitate im Blogtext.
+     > [!NOTE] Titel  → Infokasten (Titel optional)
+     > „…“            → Pull-Quote; ein folgender Absatz wird zur Quellenangabe
+     Styles: assets/scss/molecules/mi-textblock/mi-textblock-article.scss */ -}}
+{{- if eq .Type "alert" -}}
+<aside class="m-mi-textblock__box is-{{ .AlertType }}">
+  {{- with .AlertTitle }}
+  <p class="m-mi-textblock__box-title">{{ . }}</p>
+  {{- end }}
+  {{ .Text }}
+</aside>
+{{- else -}}
+<blockquote class="m-mi-textblock__quote">
+  {{ .Text }}
+</blockquote>
+{{- end -}}

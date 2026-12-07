@@ -10,4 +10,20 @@
 
         img { width: 100%; }
     }
+
+    // Bildnachweis aus dem Frontmatter (bildhinweise): mit Trennlinie deutlich
+    // vom Text abgesetzt, eingerückt wie die Textspalte des Artikels
+    // (Werte wie in molecules/mi-textblock/mi-textblock-article.scss)
+    &__credits {
+        max-width: 36rem;
+        margin-top: $bfs-xxl * 1.5;
+        padding-top: $bfs;
+        border-top: 1px solid $mi-grau;
+        font-size: $bfs-s;
+
+        @media screen and (min-width: $mi-vp-m) {
+            margin-top: $bfs-xxl * 2.5;
+            margin-left: 8rem;
+        }
+    }
 }

@@ -1,0 +1,173 @@
+/* Artikel-Layout für Blogbeiträge (layouts/blog/single.html, Klasse is-article)
+   Satzspiegel: links eine Randspalte, daneben eine Textspalte mit
+   angenehmer Zeilenlänge. Überschriften, Lead, Zitate und breite Bilder
+   ragen nach links in die Randspalte. Mobil entfällt die Randspalte.
+   Bilder, Zitate und Infokästen kommen aus layouts/blog/_markup/.
+############################################################################ */
+
+$article-aside: 8rem;
+$article-measure: 36rem;
+
+.m-mi-textblock.is-article {
+    --aside: 0;
+    line-height: 1.6;
+
+    @media screen and (min-width: $mi-vp-m) {
+        --aside: #{$article-aside};
+    }
+
+    // Grundregel: alles in der Textspalte
+    > * {
+        margin-left: var(--aside);
+        max-width: $article-measure;
+    }
+
+    p,
+    ul,
+    ol {
+        margin-bottom: $bfs;
+        line-height: inherit;
+    }
+
+    // Lead: erster Absatz, wenn er komplett fett ist (Hausstil)
+    > p:first-child:has(> strong:only-child) {
+        margin-left: 0;
+        max-width: calc(var(--aside) + #{$article-measure});
+        margin-bottom: $bfs-xxl;
+        font-size: $bfs;
+        line-height: 1.4;
+
+        @media screen and (min-width: $mi-vp-m) {
+            font-size: $bfs-l;
+        }
+    }
+
+    // Überschriften hängen in die Randspalte
+    > h2 {
+        margin-left: 0;
+        max-width: calc(var(--aside) + #{$article-measure});
+        margin-top: $bfs-xxl * 1.5;
+        margin-bottom: $bfs;
+        font-size: $bfs;
+        line-height: $lh-medium;
+        color: $mi-lila;
+
+        @media screen and (min-width: $mi-vp-m) {
+            font-size: $bfs-l;
+        }
+    }
+
+    > h3 {
+        margin-top: $bfs-xxl;
+        margin-bottom: $bfs-xs;
+        font-size: $bfs;
+    }
+
+    // Pull-Quote: > „…“, optional gefolgt von einem Absatz mit der Quelle.
+    // Kurze Linien oben und unten, so breit wie die Randspalte.
+    > .m-mi-textblock__quote {
+        position: relative;
+        margin: $bfs-xxl * 1.5 0;
+        max-width: calc(var(--aside) + #{$article-measure});
+        padding: $bfs-xl 0;
+        border: 0;
+        color: $mi-black;
+
+        @media screen and (min-width: $mi-vp-m) {
+            margin-top: $bfs-xxl * 2.5;
+            margin-bottom: $bfs-xxl * 2.5;
+        }
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            width: max(var(--aside), #{$bfs-xxl * 2});
+            border-top: $mi-border-small solid $mi-black;
+        }
+
+        &::before {
+            top: 0;
+        }
+
+        &::after {
+            bottom: 0;
+        }
+
+        p {
+            margin-bottom: $bfs-xs;
+            font-size: $bfs-l;
+            font-weight: 600;
+            line-height: $lh-medium;
+            color: inherit;
+
+            @media screen and (min-width: $mi-vp-m) {
+                font-size: $bfs-xl;
+            }
+        }
+
+        p + p {
+            font-size: $bfs-s;
+            font-weight: inherit;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    // Infokasten: > [!NOTE] Titel
+    > .m-mi-textblock__box {
+        box-sizing: border-box;
+        margin-top: $bfs-xl;
+        margin-bottom: $bfs-xl;
+        padding: $bfs $bfs-l;
+        border-left: $mi-border-small solid $mi-lila;
+        background-color: $mi-hellgrau;
+        font-size: $bfs-s;
+
+        p:last-child,
+        ul:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .m-mi-textblock__box-title {
+        font-weight: 600;
+        color: $mi-lila;
+    }
+
+    // Bilder im Text: breit über beide Spalten (Standard) oder {.rechts} nur in der Textspalte
+    > .m-mi-textblock__figure {
+        margin-top: $bfs-xl;
+        margin-bottom: $bfs-xl;
+        padding-top: 0;
+
+        a {
+            display: block;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        figcaption {
+            padding-top: $bfs-xs;
+            font-size: $bfs-s;
+            line-height: $lh-medium;
+        }
+
+        // Bildunterschrift sitzt links und läuft schmal
+        &.is-wide {
+            margin-left: 0;
+            max-width: calc(var(--aside) + #{$article-measure});
+
+            figcaption {
+                max-width: $text-small * 0.6;
+            }
+        }
+    }
+}

@@ -4,10 +4,9 @@
      Parameter: die Seite (.) */}}
 </div>
 
+{{ with .Resources.Match "image-overview/*" }}
 <div class="content has-gap is-fluid">
-
   <div class="o-mi-image-overview [ js-slideshow photoswipe ]">
-  {{ with .Resources.Match "image-overview/*" }}
       {{ range . }}
         {{ if not (in . "teaser-") }}
           {{/* Kachel ist bis ~400px breit, für Retina doppelt so groß rechnen, aber nicht hochskalieren */}}
@@ -19,10 +18,12 @@
           </div>
         {{ end }}
       {{ end }}
-  {{ end }}
   </div>
-
-  <p>{{.Params.bildhinweise}}</p>
 </div>
+{{ end }}
 
+{{/* Bildnachweis in der normalen Inhaltsbreite, eingerückt wie die Textspalte des Artikels */}}
 <div class="content has-gap">
+  {{ with .Params.bildhinweise }}
+  <p class="o-mi-image-overview__credits">{{ . }}</p>
+  {{ end }}

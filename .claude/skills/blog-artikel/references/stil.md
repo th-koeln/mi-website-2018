@@ -105,7 +105,7 @@ Veranstaltungen, Preise, Verabschiedungen, Eröffnungen.
 - Korrekte Umlaute und ß, nie ae/oe/ue/ss als Ersatz.
 - Semester ausschreiben: Wintersemester 2026/27, Sommersemester 2026.
 - Datumsangaben im Text: 20.11.2026 oder 20. November 2026.
-- Abschluss mit `### Weiterführende Links` als Liste mit sprechenden
+- Abschluss mit `## Weiterführende Links` als Liste mit sprechenden
   Linktexten (nicht „hier“, keine nackten URLs).
 - Kein HTML, wo Markdown reicht. Kein `<br>` zum Abstandhalten.
 
