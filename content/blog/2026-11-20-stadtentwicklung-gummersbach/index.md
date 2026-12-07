@@ -4,8 +4,7 @@ title: "Was geht in Gummersbach? Erstsemester entwickeln Ideen für die Stadt"
 autor: Volker Schaefer
 linkTitle: "Ideen für Gummersbach"
 bildhinweise: "Fotos: TH Köln Campus Gummersbach"
-build:
-  list: never
+startseite: true
 ---
 
 **Eine Woche, eine Stadt, elf Konzepte: Studierende im ersten Semester Medieninformatik haben Ideen für Gummersbach entwickelt. Die Bandbreite reicht vom konsumfreien Treffpunkt für Jugendliche bis zur App für mehr Barrierefreiheit.**
