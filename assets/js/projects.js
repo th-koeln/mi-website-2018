@@ -398,6 +398,23 @@ const renderProjectNotFound = (detailContainer) => {
     </div>`;
 };
 
+/* Laden
+############################################################################ */
+const renderLoading = (container, text) => {
+  container.innerHTML = `
+    <div class="mi-project-loading" role="status">
+      <span class="mi-project-loading__spinner" aria-hidden="true"></span>
+      <span>${escapeHtml(text)}</span>
+    </div>`;
+};
+
+const renderLoadError = (container) => {
+  container.innerHTML = `
+    <p class="mi-project-loading is-error" role="alert">
+      Die Projekte konnten gerade nicht geladen werden. Bitte versuchen Sie es später noch einmal.
+    </p>`;
+};
+
 /* Data
 ############################################################################ */
 const fetchProjects = () => {
@@ -407,17 +424,23 @@ const fetchProjects = () => {
 };
 
 const addProjects = (projectsContainer) => {
+  renderLoading(projectsContainer, 'Projekte werden geladen …');
   fetchProjects()
     .then((projects) => {
-      if (!projects.length) return;
+      if (!projects.length) {
+        projectsContainer.innerHTML = '';
+        return;
+      }
       renderProjects(projectsContainer, projects);
     })
     .catch((error) => {
       console.error('Projekte konnten nicht geladen werden:', error);
+      renderLoadError(projectsContainer);
     });
 };
 
 const addProjectDetail = (detailContainer, slug) => {
+  renderLoading(detailContainer, 'Projekt wird geladen …');
   fetchProjects()
     .then((projects) => {
       const project = projects.find((item) => isInternalProject(item) && slugify(item.name) === slug);

@@ -97,3 +97,41 @@
   }
 }
 
+
+// Ladeanzeige, solange projects.js die Projektdaten holt.
+// Erscheint leicht verzögert, damit sie bei schneller Antwort nicht aufblitzt.
+.mi-project-loading {
+  display: flex;
+  align-items: center;
+  gap: $bfs-xs;
+  margin: $bfs-xl 0;
+  font-size: $bfs-s;
+  animation: mi-project-loading-in 0.2s ease-out 0.3s both;
+
+  &.is-error {
+    animation: none;
+  }
+
+  &__spinner {
+    flex-shrink: 0;
+    width: $bfs-l;
+    height: $bfs-l;
+    border: $mi-border-small solid $mi-hellgrau;
+    border-top-color: $mi-lila;
+    border-radius: 50%;
+    animation: mi-project-loading-spin 0.8s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation-duration: 2.4s;
+    }
+  }
+}
+
+@keyframes mi-project-loading-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mi-project-loading-spin {
+  to { transform: rotate(360deg); }
+}
