@@ -109,6 +109,24 @@ Veranstaltungen, Preise, Verabschiedungen, Eröffnungen.
   Linktexten (nicht „hier“, keine nackten URLs).
 - Kein HTML, wo Markdown reicht. Kein `<br>` zum Abstandhalten.
 
+## Layout-Elemente
+
+Das Blog-Layout hat eine Randspalte links und eine Textspalte rechts. Diese
+Elemente stehen zur Verfügung, sparsam eingesetzt (Übersicht auch in der
+README, Beispiel: `content/blog/2026-10-27-reacd-it-sa/index.md`):
+
+- **Lead:** erster Absatz komplett fett.
+- **Bild breit:** `![Alt-Text](bild.jpg "Bildunterschrift")` als eigener
+  Absatz. Das Bild liegt im Bundle-Root, nicht in `image-overview/`.
+- **Bild in der Textspalte:** wie oben, direkt in der Zeile darunter
+  `{.rechts}`.
+- **Zitat oder Hookline:** `> „…“`, dann `>` und `> Quelle`. Quelle ohne
+  Gedankenstrich. Höchstens eins pro Artikel.
+- **Infokasten:** `> [!NOTE] Titel` mit einer kurzen Liste darunter, etwa
+  für Eckdaten eines Projekts.
+- Bildunterschriften als ganzer kurzer Satz, Alt-Text beschreibt, was zu
+  sehen ist.
+
 ## Nicht als Vorbild nehmen
 
 Diese älteren Einträge enthalten Fehler und taugen nicht als Muster:

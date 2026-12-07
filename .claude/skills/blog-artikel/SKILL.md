@@ -76,6 +76,8 @@ die Umformulierung, siehe aber den Punkt „Zitate“.
    **die Nutzer:in entscheiden lassen**.
 4. Bilder **verschieben, nicht kopieren**:
    - Teaser in den Bundle-Root: `teaser-<sprechender-name>.jpg`.
+   - Bilder, die im Text stehen sollen, ebenfalls in den Bundle-Root und im
+     Markdown einbinden (siehe „Layout-Elemente“ in stil.md).
    - Alle weiteren nach `image-overview/`. Daraus baut
      `organisms/mi-image-overview` automatisch eine Galerie mit Lightbox,
      darunter steht `bildhinweise`.
