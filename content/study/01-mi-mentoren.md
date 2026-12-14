@@ -13,7 +13,7 @@ linkTitle = "Study"
 Bei Fragen und Problemen im und rund um das Medieninformatik Studium stehen die Medieninformatik Mentoren <a href="https://www.th-koeln.de/personen/uwe.muesse//">Uwe Müsse</a> und <a href="https://www.th-koeln.de/personen/simon.porten/">Simon Porten</a> mit Rat, Tat und einem offenen Ohr zur Verfügung.
 </p>
 <p>
-Beide haben den Medieninformatik <a href="/study/bachelor/">Bachelor</a> und <a href="/study/master/">Master</a> an der TH Köln absolviert und sind wissenschaftliche Mitarbeiter im im <a href="https://www.th-koeln.de/informatik-und-ingenieurwissenschaften/advanced-media-institute_69153.php">Advanced Media Institute</a>. Deshalb kennen sie das Studium von „beiden” Seiten.
+Beide haben den Medieninformatik <a href="/study/bachelor/">Bachelor</a> und <a href="/study/master/">Master</a> an der TH Köln absolviert und sind wissenschaftliche Mitarbeiter im <a href="https://www.th-koeln.de/informatik-und-ingenieurwissenschaften/advanced-media-institute_69153.php">Advanced Media Institute</a>. Deshalb kennen sie das Studium von „beiden” Seiten.
 </p>
 
 <hr class="has-seperator">
